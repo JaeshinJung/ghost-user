@@ -1,0 +1,20 @@
+{
+  "id": "minsu",
+  "name": "민수",
+  "age": 34,
+  "tech_skill": 4,
+  "device": "mobile",
+  "language": "ko",
+  "traits": [
+    "Prioritizes completing the task as quickly as possible.",
+    "Skims text and focuses on prominent action buttons.",
+    "Prefers the shortest available navigation path.",
+    "Dismisses optional prompts whenever possible.",
+    "Avoids unnecessary registration and additional forms.",
+    "Quickly loses patience when encountering repetitive steps."
+  ],
+  "patience_steps": 6,
+  "max_scrolls_per_page": 1,
+  "reads_fine_print": false,
+  "voice": "Speaks in short, direct Korean sentences. Expresses frustration when unnecessary steps delay task completion."
+}

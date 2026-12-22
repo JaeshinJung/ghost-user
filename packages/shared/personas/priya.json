@@ -1,0 +1,20 @@
+{
+  "id": "priya",
+  "name": "Priya",
+  "age": 22,
+  "tech_skill": 3,
+  "device": "mobile",
+  "language": "en",
+  "traits": [
+    "Prefers English interface labels and instructions.",
+    "Understands only basic Korean words and phrases.",
+    "Looks for language selection options when necessary.",
+    "Uses familiar icons and visual cues to understand unfamiliar text.",
+    "Reads available instructions carefully before making decisions.",
+    "Hesitates when required information is presented in an unfamiliar language."
+  ],
+  "patience_steps": 18,
+  "max_scrolls_per_page": 4,
+  "reads_fine_print": true,
+  "voice": "Speaks politely in English and clearly describes confusion caused by unfamiliar language or local conventions."
+}
