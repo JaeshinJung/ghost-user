@@ -1,0 +1,13 @@
+{
+    "name": "ghost-user",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "apps/web",
+        "apps/server",
+        "packages/shared"
+    ],
+    "devDependencies": {
+        "typescript": "5.9"
+    }
+}
