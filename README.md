@@ -62,4 +62,10 @@ npm run dev --workspace=@ghost-user/web
 - Server: http://localhost:3000
 - Web: http://localhost:5173
 
+Shared types can be imported from `@ghost-user/shared`:
+
+```typescript
+import type { Run, Report, Persona } from "@ghost-user/shared";
+```
+
 On Windows, use `npm.cmd` instead of `npm` if PowerShell blocks script execution.
