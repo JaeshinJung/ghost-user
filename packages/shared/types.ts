@@ -1,6 +1,5 @@
-// DRAFT: result JSON contract for engine, analysis and frontend.
-// Not final until all four team members agree. After that, changes need
-// PM approval and a schema_version bump.
+// Result JSON contract for engine, analysis and frontend.
+// Changes need PM approval and a schema_version bump.
 
 export const SCHEMA_VERSION = "1.0" as const;
 
@@ -68,16 +67,16 @@ export interface Step {
   index: number;
   url: string;
   screenshot_url: string;
-  screen_hash: string;
+  screen_hash: string; // hash of the screenshot after the action; same hash = no visual change
   thought: string;
   action: Action;
   result: ActionResult;
-  progress: number; // 0..1, LLM's own estimate
+  progress: number; // 0..1, LLM's own estimate. Noisy: only trust it together with screen_hash
   flags: StepFlag[];
 }
 
 export interface StuckPoint {
-  step_index: number;
+  step_index: number; // step where the stuck rule fired
   type: StuckType;
   reason: string;
   evidence_steps: number[];
@@ -127,10 +126,14 @@ export interface Persona {
   age: number;
   tech_skill: 1 | 2 | 3 | 4 | 5;
   device: Device;
-  language: string;
+  language: string; // BCP 47 tag, e.g. "ko", "en"
   traits: string[];
+  // Total steps this persona takes before giving up (status "gave_up",
+  // stuck type "patience_exhausted"). Counts every step, not only ones without
+  // progress. Keep it under the 25-step run cap so it can fire before timeout.
   patience_steps: number;
+  // Scroll actions allowed on one URL. Resets when the URL changes.
   max_scrolls_per_page: number;
   reads_fine_print: boolean;
-  voice: string;
+  voice: string; // how the persona writes its step "thought"
 }
