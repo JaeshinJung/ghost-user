@@ -1,0 +1,7 @@
+{
+    "name" : "@ghost-user/shared",
+    "version" : "1.0.0",
+    "private" : true,
+    "type" : "module",
+    "exports" : "./types.ts"
+}

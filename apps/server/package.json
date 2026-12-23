@@ -1,0 +1,17 @@
+{
+    "name" : "@ghost-user/server",
+    "version" : "1.0.0",
+    "private" : true,
+    "type" : "module",
+    "scripts" :{
+        "dev" : "tsx watch src/index.ts"
+    },
+    "dependencies" : {
+        "fastify" : "^5.0.0",
+        "@ghost-user/shared" : "1.0.0"
+    },
+    "devDependencies" : {
+        "tsx" : "^4.0.0",
+        "@types/node" : "^22.0.0"
+    }
+}

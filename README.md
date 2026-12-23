@@ -41,4 +41,31 @@ Stack: TypeScript everywhere, Supabase (Postgres + Storage), Claude API for visi
 
 ## Setup
 
-Coming soon.
+Requires Node.js and npm (Node.js 22.12+ recommended).
+
+Install all dependencies from the repository root:
+
+```bash
+npm install
+```
+
+Run the server and web app in separate terminals:
+
+```bash
+npm run dev --workspace=@ghost-user/server
+```
+
+```bash
+npm run dev --workspace=@ghost-user/web
+```
+
+- Server: http://localhost:3000
+- Web: http://localhost:5173
+
+Shared types can be imported from `@ghost-user/shared`:
+
+```typescript
+import type { Run, Report, Persona } from "@ghost-user/shared";
+```
+
+On Windows, use `npm.cmd` instead of `npm` if PowerShell blocks script execution.
