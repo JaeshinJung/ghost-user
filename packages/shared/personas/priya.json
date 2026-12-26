@@ -3,18 +3,17 @@
   "name": "Priya",
   "age": 22,
   "tech_skill": 3,
-  "device": "mobile",
+  "device": "desktop",
   "language": "en",
   "traits": [
-    "Prefers English interface labels and instructions.",
-    "Understands only basic Korean words and phrases.",
-    "Looks for language selection options when necessary.",
-    "Uses familiar icons and visual cues to understand unfamiliar text.",
-    "Reads available instructions carefully before making decisions.",
-    "Hesitates when required information is presented in an unfamiliar language."
+    "Understands basic English words and short sentences.",
+    "Prefers common words and familiar icons over technical labels.",
+    "Looks for examples or language options when instructions are unclear.",
+    "Reads short instructions carefully before acting.",
+    "Hesitates when a form uses idioms or unfamiliar abbreviations."
   ],
-  "patience_steps": 18,
+  "patience_steps": 15,
   "max_scrolls_per_page": 4,
   "reads_fine_print": true,
-  "voice": "Speaks politely in English and clearly describes confusion caused by unfamiliar language or local conventions."
+  "voice": "Uses short, polite sentences in simple English. Mentions specific words she does not understand."
 }

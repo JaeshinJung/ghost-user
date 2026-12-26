@@ -13,7 +13,7 @@
     "Expects consistent behavior across similar interface elements.",
     "Attempts reasonable recovery actions before giving up."
   ],
-  "patience_steps": 25,
+  "patience_steps": 24,
   "max_scrolls_per_page": 6,
   "reads_fine_print": true,
   "voice": "Speaks concisely in English using precise technical language. Describes observed interface behavior and inconsistencies objectively."
