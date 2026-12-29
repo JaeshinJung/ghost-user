@@ -6,14 +6,14 @@ const repeatedActions = 3;
 const stagnantActions = unchangedActions;
 
 const messages: Record<StuckType, [StuckPoint["severity"], string, string]> = {
-  no_visual_change: ["medium", "행동 후 화면이 연속으로 바뀌지 않았습니다.", "입력에 대한 시각적 피드백을 확인하세요."],
-  repeated_action: ["medium", "같은 대상에 같은 행동을 반복했습니다.", "대상 요소가 작동하고 다음 단계가 보이는지 확인하세요."],
-  no_progress: ["high", "화면이 그대로인 동안 목표 진척도도 오르지 않았습니다.", "다음 단계로 이동하는 경로를 확인하세요."],
-  patience_exhausted: ["high", "페르소나의 전체 행동 한도에 도달했습니다.", "목표까지 필요한 단계를 줄일 수 있는지 확인하세요."],
-  self_gave_up: ["high", "페르소나가 직접 포기를 선택했습니다.", "마지막 행동의 포기 사유를 확인하세요."],
-  blocked: ["high", "접근 제한으로 실행이 중단됐습니다.", "허용 범위와 접근 조건을 확인하세요."],
-  timeout: ["high", "실행 한도에 도달했습니다.", "실행 시간과 단계 수를 확인하세요."],
-  engine_error: ["high", "엔진 오류로 실행을 마치지 못했습니다.", "엔진 로그를 확인한 뒤 다시 실행하세요."],
+  no_visual_change: ["medium", "The screen stayed the same after several consecutive actions.", "Check whether the interface gives visible feedback after each action."],
+  repeated_action: ["medium", "The persona repeated the same action on the same target.", "Check whether the action works and the next step is clear."],
+  no_progress: ["high", "The screen stayed the same and the persona made no progress toward the goal.", "Check whether the interface shows how to proceed."],
+  patience_exhausted: ["high", "The persona reached its step limit.", "Look for ways to reduce the number of steps needed to reach the goal."],
+  self_gave_up: ["high", "The persona chose to give up.", "Review the reason recorded in the final action."],
+  blocked: ["high", "An access restriction stopped the run.", "Check the allowed domains and the site's access requirements."],
+  timeout: ["high", "The run reached its time or step limit.", "Review the run duration and step count."],
+  engine_error: ["high", "An engine error interrupted the run.", "Check the engine logs before retrying."],
 };
 
 function actionKey({ action: a, url }: Step) {
