@@ -1,0 +1,19 @@
+{
+  "id": "priya",
+  "name": "Priya",
+  "age": 22,
+  "tech_skill": 3,
+  "device": "desktop",
+  "language": "en",
+  "traits": [
+    "Understands basic English words and short sentences.",
+    "Prefers common words and familiar icons over technical labels.",
+    "Looks for examples or language options when instructions are unclear.",
+    "Reads short instructions carefully before acting.",
+    "Hesitates when a form uses idioms or unfamiliar abbreviations."
+  ],
+  "patience_steps": 15,
+  "max_scrolls_per_page": 4,
+  "reads_fine_print": true,
+  "voice": "Uses short, polite sentences in simple English. Mentions specific words she does not understand."
+}
