@@ -3,5 +3,8 @@
     "version" : "1.0.0",
     "private" : true,
     "type" : "module",
-    "exports" : "./types.ts"
+    "exports" : {
+        ".": "./types.ts",
+        "./personas": "./personas/index.ts"
+    }
 }

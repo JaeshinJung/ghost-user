@@ -41,7 +41,7 @@ Stack: TypeScript everywhere, Supabase (Postgres + Storage), Claude API for visi
 
 ## Setup
 
-Requires Node.js and npm (Node.js 22.12+ recommended).
+Requires Node.js 22.18+ and npm.
 
 Install all dependencies from the repository root:
 
