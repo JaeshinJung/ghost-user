@@ -1,4 +1,4 @@
-import type { Run, Step } from "@shared/types";
+import type { Run, Step } from "@ghost-user/shared";
 import StatusBadge from "./StatusBadge";
 import { personaById } from "../mocks/personas";
 

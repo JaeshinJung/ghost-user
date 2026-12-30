@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import type { Target } from "@shared/types";
+import type { Target } from "@ghost-user/shared";
 import { mockPersonas } from "../mocks/personas";
 import { mockTarget } from "../mocks/report";
 

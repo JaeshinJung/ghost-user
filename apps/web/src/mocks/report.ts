@@ -1,5 +1,5 @@
-import { SCHEMA_VERSION } from "@shared/types";
-import type { Action, Report, Run, Step, StepFlag, Target } from "@shared/types";
+import { SCHEMA_VERSION } from "@ghost-user/shared";
+import type { Action, Report, Run, Step, StepFlag, Target } from "@ghost-user/shared";
 
 export const mockTarget: Target = {
   url: "https://ghost-shop.example/",

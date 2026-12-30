@@ -1,4 +1,4 @@
-import type { RunStatus } from "@shared/types";
+import type { RunStatus } from "@ghost-user/shared";
 
 const styles: Record<RunStatus, string> = {
   success: "bg-emerald-500/15 text-emerald-300",

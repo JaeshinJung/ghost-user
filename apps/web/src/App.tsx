@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Target } from "@shared/types";
+import type { Target } from "@ghost-user/shared";
 import InputPage from "./pages/InputPage";
 import ReportPage from "./pages/ReportPage";
 import { mockReport } from "./mocks/report";

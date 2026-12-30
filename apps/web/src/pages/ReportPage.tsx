@@ -1,4 +1,4 @@
-import type { Report } from "@shared/types";
+import type { Report } from "@ghost-user/shared";
 import RunCard from "../components/RunCard";
 
 interface Props {
