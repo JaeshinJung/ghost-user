@@ -17,13 +17,23 @@ These initial thresholds will be calibrated in #9.
 | Signal | Trigger |
 | --- | --- |
 | `no_visual_change` | For three consecutive actions, either the screen hash matches the previous step at the same URL or the engine flags the action as `no_visual_change`. |
-| `no_progress` | For three consecutive actions at the same URL, the screen hash stays the same and progress never increases. This signal takes precedence over `no_visual_change` on the same step. |
-| `repeated_action` | The persona performs the same action three times in a row at the same URL with the same target and input values. Scroll and wait actions are excluded. |
+| `no_progress` | Five consecutive steps at one URL share a nonempty screen hash. No progress estimate in that window exceeds the first by more than 0.05. |
+| `repeated_action` | Three identical actions (AAA) or two alternating actions (ABAB). Compare URL, action type, target, text and selected value. Scroll and wait break the sequence. |
 | `patience_exhausted` | The total step count reaches the persona's `patience_steps` limit. If the run has a status, this rule applies only to `gave_up`. |
 | `self_gave_up` | The persona chooses the `give_up` action. |
-| `blocked` | The run has status `blocked` or a step has the `off_domain` flag. |
+| `blocked` | The run has status `blocked` or the second `off_domain` flag occurs in the run. Both exits supply evidence. |
 | `timeout` | The engine reports a `timeout` status. |
 | `engine_error` | The engine reports an `error` status. |
+
+The design plan (pp. 4–6) assigns navigation and submission handling to the engine.
+On the first domain exit the engine goes back. Analysis counts exits across the run.
+A `would_submit` step records an action the guard prevented. Both guard flags
+reset consecutive comparisons. Analysis still reads any later steps.
+
+For progress, count the baseline as the first of five observations. A gain
+of exactly 0.05 stays within tolerance. A gain above 0.05 counts even if the
+estimate later drops. A frozen screen can trigger `no_visual_change` at step 4
+and `no_progress` at step 5 if the recorded run continues that far.
 
 The detector records each recurring signal once per streak, along with the steps
 that support it. Multiple signals can occur on the same step. On the final step,
@@ -40,7 +50,7 @@ synthetic runs and check findings. The tests require no browser, API key or imag
 
 ### Verification summary
 
-All 48 scripts passed on Node.js 24.24.0. Coverage for [stuck.ts](stuck.ts)
+All 54 scripts passed on Node.js 22.24.0 and 24.24.0. Coverage for [stuck.ts](stuck.ts)
 was 100% for lines, branches and functions. These results cover the synthetic
 cases below. Ghost Shop calibration is tracked in #9.
 
@@ -50,7 +60,9 @@ Run the entire suite from the repository root.
 node --test
 ```
 
-Run one case or measure detector coverage.
+From `apps/server/src/analysis`, run `node --test tests/` to run just this suite.
+
+From the repository root, run one case or measure detector coverage.
 
 ```sh
 node --test apps/server/src/analysis/tests/screens/test1.test.mjs
@@ -64,26 +76,28 @@ and matches the name printed by Node.js. The last column summarizes the verified
 output. `@4` means the finding fired at step 4. **None** means an empty findings
 array, even if the run status indicates an error.
 
-#### Screen changes and progress (14/14 passed)
+#### Screen changes and progress (16/16 passed)
 
 | Test ID | Purpose | Verified result |
 | --- | --- | --- |
-| [test1](tests/screens/test1.test.mjs) | Keep one finding over seven identical screens with flat progress. | `no_progress` @4 (evidence 1–4) |
+| [test1](tests/screens/test1.test.mjs) | Report each signal once across seven frozen screens. | `no_visual_change` @4, `no_progress` @5 |
 | [test2](tests/screens/test2.test.mjs) | Try flat progress with changing hashes, then with all hashes missing. | None in either run |
 | [test3](tests/screens/test3.test.mjs) | Increase progress at step 4 on an unchanged screen. | `no_visual_change` only |
-| [test4](tests/screens/test4.test.mjs) | Compare two unchanged transitions with three. | None, then `no_progress` |
+| [test4](tests/screens/test4.test.mjs) | Compare two unchanged transitions with three. | None, then `no_visual_change` |
 | [test5](tests/screens/test5.test.mjs) | Start with three engine flags and no baseline hash. | `no_visual_change` |
 | [test6](tests/screens/test6.test.mjs) | Increase progress after every action on the same screen. | `no_visual_change` @4 |
-| [test7](tests/screens/test7.test.mjs) | Decrease progress while the screen stays frozen. | `no_progress` @4 |
+| [test7](tests/screens/test7.test.mjs) | Decrease progress while the screen stays frozen. | `no_visual_change` @4, `no_progress` @5 |
 | [test8](tests/screens/test8.test.mjs) | Keep progress flat across five distinct screens. | None |
 | [test9](tests/screens/test9.test.mjs) | Change the screen after two unchanged transitions. | None |
 | [test10](tests/screens/test10.test.mjs) | Interrupt a streak with an empty hash. | None |
-| [test11](tests/screens/test11.test.mjs) | Freeze on A for four steps, then B for four. | `no_progress` @4 and @8 |
-| [test12](tests/screens/test12.test.mjs) | Stop gaining progress after step 3 on a frozen screen. | `no_visual_change` @4, `no_progress` @6 |
+| [test11](tests/screens/test11.test.mjs) | Freeze on A for five steps, then B for five. | `no_visual_change` @4 and @9, `no_progress` @5 and @10 |
+| [test12](tests/screens/test12.test.mjs) | Stop gaining progress after step 3 on a frozen screen. | `no_visual_change` @4, `no_progress` @7 |
 | [test13](tests/screens/test13.test.mjs) | Navigate to a new URL with the same screen hash. | None |
 | [test14](tests/screens/test14.test.mjs) | Check evidence indices for three explicit flags without hashes. | `no_visual_change` @3 (evidence 1–3) |
+| [test49](tests/screens/test49.test.mjs) | Allow small fluctuations and a gain of exactly 0.05. | `no_visual_change` @4, `no_progress` @5 |
+| [test50](tests/screens/test50.test.mjs) | Exceed 0.05 at the end or partway through the window. | `no_visual_change` @4 only |
 
-#### Repeated actions (14/14 passed)
+#### Repeated actions (16/16 passed)
 
 | Test ID | Purpose | Verified result |
 | --- | --- | --- |
@@ -101,6 +115,8 @@ array, even if the run status indicates an error.
 | [test26](tests/actions/test26.test.mjs) | Select the same option three times. | `repeated_action` @3 |
 | [test27](tests/actions/test27.test.mjs) | Alternate between red and blue in one selector. | None |
 | [test28](tests/actions/test28.test.mjs) | Switch from clicking to typing on the same target. | None |
+| [test51](tests/actions/test51.test.mjs) | Compare ABA, ABAB and ABABAB. | None for ABA, one `repeated_action` @4 for each longer sequence |
+| [test52](tests/actions/test52.test.mjs) | Try ABAC or alternate clicks with waits. | None |
 
 #### Persona limits and completion (5/5 passed)
 
@@ -127,17 +143,19 @@ array, even if the run status indicates an error.
 | [test42](tests/terminal/test42.test.mjs) | End a frozen click streak with a block. | `repeated_action` @3, `blocked` @4 |
 | [test43](tests/terminal/test43.test.mjs) | Block access before any recorded step. | None |
 
-#### Guard decisions (4/4 passed)
+#### Guard decisions (6/6 passed)
 
 | Test ID | Purpose | Verified result |
 | --- | --- | --- |
-| [test44](tests/guards/test44.test.mjs) | Compare `off_domain` and `would_submit` on the same step. | `blocked`, then none |
-| [test45](tests/guards/test45.test.mjs) | Leave the allowed domain during a live run. | `blocked` @2 |
+| [test44](tests/guards/test44.test.mjs) | Compare `off_domain` and `would_submit` on the same step. | None in either run |
+| [test45](tests/guards/test45.test.mjs) | Leave the allowed domain twice in live and completed runs. | `blocked` @4 (evidence 1 and 4) |
 | [test46](tests/guards/test46.test.mjs) | Simulate submission on the last allowed step. | None |
 | [test47](tests/guards/test47.test.mjs) | Dismiss a dialog and prevent a download in a successful run. | None |
+| [test53](tests/guards/test53.test.mjs) | Interrupt a click streak with either guard flag and then click three times. | `repeated_action` @6 only |
+| [test54](tests/guards/test54.test.mjs) | Time out after a simulated submission. | `timeout` @2 |
 
 #### Combined findings and replay (1/1 passed)
 
 | Test ID | Purpose | Verified result |
 | --- | --- | --- |
-| [test48](tests/combined/test48.test.mjs) | Start at index 10, trigger two rules together and analyze the run again. | `repeated_action` and `no_progress` @13, unchanged on replay |
+| [test48](tests/combined/test48.test.mjs) | Start at index 10, trigger two rules together and analyze the run again. | `repeated_action` and `no_visual_change` @13, unchanged on replay |
