@@ -1,4 +1,4 @@
-import type { Persona, Run, Step, StuckPoint, StuckType } from "../../../../packages/shared/types.js";
+import type { Persona, Run, Step, StuckPoint, StuckType } from "@ghost-user/shared";
 
 // Initial thresholds for Ghost Shop calibration (#9).
 const unchangedActions = 3;
