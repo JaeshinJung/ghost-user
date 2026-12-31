@@ -16,6 +16,9 @@ app.get<{Params: {id: string}}>("/runs/:id", async (request,reply) => {
     return mockRun;
 });
 
-await app.listen({ port: 3000 });
+await app.listen({ 
+    port: Number(process.env.PORT ?? 3000),
+    host: "0.0.0.0"
+});
 
 console.log("Schema version:", SCHEMA_VERSION);
