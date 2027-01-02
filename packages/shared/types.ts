@@ -68,7 +68,8 @@ export interface Step {
   url: string;
   screenshot_url: string;
   screen_hash: string; // hash of the screenshot after the action; same hash = no visual change
-  thought: string;
+  thought: string; // in the persona's own language
+  thought_en?: string; // English translation, filled when the persona does not think in English
   action: Action;
   result: ActionResult;
   progress: number; // 0..1, LLM's own estimate. Noisy: only trust it together with screen_hash
