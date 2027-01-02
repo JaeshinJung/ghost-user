@@ -6,21 +6,22 @@ The demo does not set cookies, create accounts, send form data, or take payments
 
 ## Run locally
 
-For an offline preview, double-click `sample-site/index.html` after building once.
-It opens `dist/index.html` without a server. Keep the `dist/assets` folder alongside
-the built HTML. Run `pnpm build` again after source changes to update the preview.
-
-Use Node.js 24 and pnpm 11. From the repository root, run
+Use Node.js 22.18+ and npm. Run these commands from the repository root.
 
 ```sh
-cd sample-site
-pnpm install --frozen-lockfile
-pnpm dev
+npm ci
+npm run dev --workspace=sample-site
 ```
 
-Open the URL printed by Vite. The site uses hash routes and local SVG illustrations.
-For Vercel, use `sample-site` as the root directory, `pnpm build` as the build command,
-and `dist` as the output directory.
+Open the HTTP URL printed by Vite. The shop uses hash routes and local SVG illustrations.
+
+## Production
+
+[Open Ghost Shop on Vercel](https://ghost-shop-ten.vercel.app/)
+
+Build from the repository root with `npm run build --workspace=sample-site`.
+Publish the contents of `sample-site/dist` as a static site.
+To check that build locally, run `npm run preview --workspace=sample-site`.
 
 ## Demo goals
 
@@ -40,12 +41,12 @@ and `dist` as the output directory.
 
 ## Verification
 
-From `sample-site`, run
+From the repository root after installing dependencies, run
 
 ```sh
-pnpm build
-pnpm exec playwright install chromium
-pnpm test
+npm run build --workspace=sample-site
+npm exec --workspace=sample-site -- playwright install chromium
+npm test --workspace=sample-site
 ```
 
 Playwright starts Vite on port 5180 and checks the guest journey at 1280×860
