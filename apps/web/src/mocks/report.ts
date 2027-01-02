@@ -10,6 +10,20 @@ export const mockTarget: Target = {
 
 const REPORT_ID = "rep_mock";
 
+// English lines for the Korean-speaking personas, as the engine will send in thought_en.
+const english: Record<string, string> = {
+  "화면 아래에 뭔가 떠 있네요. 이걸 닫아야 할 것 같아요.": "Something popped up at the bottom. I think I need to close it.",
+  "설정 창이 또 나왔어요. 무슨 말인지 잘 모르겠어요.": "A settings window came up. I don't really understand what it says.",
+  "창이 다시 떴어요. 아까랑 똑같은 것 같아요.": "The window came back. It looks the same as before.",
+  "또 같은 창이에요. 어떻게 해야 할지 모르겠네요.": "The same window again. I don't know what to do.",
+  "쿠키 거부. 바로 우산 검색.": "Reject cookies. Search for the umbrella right away.",
+  "첫 번째 우산.": "First umbrella.",
+  "담기 버튼 어디 있지. 스크롤.": "Where's the add button? Scrolling.",
+  "또 회원가입 창. 닫기.": "Signup popup again. Closing it.",
+  "담기 누름. 또 가입하래.": "Pressed add. It wants me to sign up again.",
+  "가입 없이 못 사는 듯. 그만.": "Looks like I can't buy without an account. I'm done.",
+};
+
 function step(
   index: number,
   path: string,
@@ -18,13 +32,14 @@ function step(
   progress: number,
   pageChanged = true,
   flags: StepFlag[] = [],
-): Step {
+): Step & { thought_en?: string } {
   return {
     index,
     url: `https://ghost-shop.example${path}`,
     screenshot_url: `runs/mock/step_${String(index).padStart(2, "0")}.jpg`,
     screen_hash: `hash_${path}_${pageChanged ? index : "same"}`,
     thought,
+    thought_en: english[thought],
     action,
     result: { ok: true, page_changed: pageChanged, error: null },
     progress,
