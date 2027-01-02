@@ -1,0 +1,76 @@
+* { box-sizing:border-box }
+body { color:#193c31; background:#fffefa; font:16px Arial,sans-serif }
+button,select,input { font:inherit; color:inherit; cursor:pointer }
+button,a { background:none; border:0; text-decoration:none; color:inherit }
+button:hover,a:hover { opacity:.82 }
+header,main { width:min(1200px,91%); margin:auto }
+header,.line,#shop,.row { display:flex; align-items:center; justify-content:space-between }
+header { height:84px }
+.logo,.cart,nav,aside { display:flex; align-items:center; gap:10px }
+.logo { font-size:25px; font-weight:800; letter-spacing:-1.1px }
+.cart { font-weight:600 }
+.cart b { border-radius:50%; background:#1d4739; color:white; font-size:13px; padding:5px 8px }
+main { padding-bottom:165px }
+.hero { position:relative; overflow:hidden; background:#f4efdf; border-radius:22px }
+.scene { position:absolute; right:0; bottom:-1px; height:calc(100% + 2px); width:76%; mask-image:linear-gradient(transparent,black 14%) }
+.copy { position:relative; padding:clamp(40px,5vw,68px) 5% }
+small { text-transform:uppercase; letter-spacing:2px; font-weight:bold; font-size:12px }
+h1,h2 { font-family:Georgia,serif; letter-spacing:-.045em; margin:16px 0; line-height:1.05 }
+h1 { font-size:clamp(38px,4vw,54px) }
+.copy h1 { font-size:clamp(46px,6vw,84px); margin:12px 0 }
+p { line-height:1.5; color:#496057 }
+.copy p { margin:0 0 26px; font-size:18px }
+.primary,nav button { display:inline-block; padding:14px 23px; border-radius:50px; font-size:15px; font-weight:600 }
+.primary,nav [aria-pressed=true] { background:#174636; color:white }
+.primary:disabled { opacity:.45; cursor:not-allowed }
+#shop { margin:30px 0 12px }
+h2 { font-size:36px }
+nav button { padding:9px 17px; border:1px solid #d9dfd9; font-size:14px; font-weight:500 }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px }
+.tile { display:grid; place-items:center; aspect-ratio:1.24; border-radius:16px; overflow:hidden }
+.umbrella { background:#f8efdb }
+.pack { background:#e8ecdf }
+.bottle { background:#e5eff2 }
+.cap { background:#f7e8de }
+.goods { width:79%; filter:drop-shadow(2px 8px 4px #40250f24) }
+.line { margin:16px 0 6px }
+.grid span,.guest { font-size:14px; color:#63716b }
+aside { position:fixed; bottom:20px; right:4.5%; background:white; box-shadow:0 6px 35px #15302324; padding:16px 18px 16px 24px; border-radius:16px; border:1px solid #e1e6df; font-size:14px; line-height:1.55; gap:18px }
+aside strong { font-size:16px }
+aside button:last-child { font-size:24px }
+.detail { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center; margin-top:36px }
+.detail>div+div { max-width:425px }
+select,input { padding:13px; width:100%; background:white; border:1px solid #a2b4ab; border-radius:8px; margin:9px 0 18px }
+summary { cursor:pointer; margin:10px 0 22px }
+.panel { max-width:540px; margin:50px auto }
+.row { padding:20px 0; border-bottom:1px solid #dde4de; gap:14px }
+.row .tile { width:23% }
+.row div { flex:1 }
+.row p { margin:5px 0 }
+.row button { font-size:20px; padding:4px 12px }
+.panel .primary { margin-top:18px }
+.guest { display:block; text-decoration:underline; margin-top:30px; width:fit-content }
+[role=alert] { color:#a53620 }
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,1fr) }
+  #shop { display:block; margin-bottom:22px }
+  .scene { width:70%; height:80%; bottom:0 }
+  .copy p { max-width:220px }
+  .detail { display:block }
+  .detail .tile { max-width:420px; margin-bottom:24px }
+}
+@media(max-width:620px) {
+  header { height:68px }
+  .logo { font-size:21px }
+  .copy { padding:27px 6% 42% }
+  .copy p { font-size:15px; max-width:none; margin-bottom:16px }
+  .scene { width:120%; height:auto; top:auto; bottom:0 }
+  .primary { font-size:14px; padding:12px 17px }
+  nav { gap:5px; flex-wrap:wrap }
+  nav button { font-size:13px; padding:8px 11px }
+  h2 { font-size:30px }
+  .grid { gap:20px 12px }
+  .grid .line { font-size:14px; flex-wrap:wrap; gap:4px; margin-top:10px }
+  aside { left:3%; right:3%; padding:12px; gap:6px; bottom:10px; font-size:12px }
+  aside strong { font-size:14px }
+}

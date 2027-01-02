@@ -5,7 +5,8 @@
     "workspaces": [
         "apps/web",
         "apps/server",
-        "packages/shared"
+        "packages/shared",
+        "sample-site"
     ],
     "devDependencies": {
         "typescript": "5.9"
